@@ -14,9 +14,10 @@
     {
       "type": "wokwi-pushbutton",
       "id": "btn1",
-      "top": 246.2,
-      "left": -9.6,
-      "attrs": { "color": "red", "xray": "1" }
+      "top": 229.8,
+      "left": -16.2,
+      "rotate": 90,
+      "attrs": { "color": "red", "xray": "1", "bounce": "0" }
     },
     {
       "type": "wokwi-led",
@@ -27,7 +28,13 @@
     },
     { "type": "wokwi-lcd1602", "id": "lcd1", "top": 61.03, "left": -252.8, "attrs": {} },
     { "type": "wokwi-analog-joystick", "id": "joystick1", "top": 66.6, "left": 207, "attrs": {} },
-    { "type": "wokwi-hc-sr04", "id": "ultrasonic2", "top": 251.1, "left": 245.5, "attrs": {} },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic2",
+      "top": 251.1,
+      "left": 245.5,
+      "attrs": { "distance": "287" }
+    },
     { "type": "wokwi-servo", "id": "servo1", "top": 420.4, "left": -240, "attrs": {} },
     { "type": "wokwi-servo", "id": "servo2", "top": 564.4, "left": -240, "attrs": {} },
     {
@@ -46,7 +53,6 @@
     [ "servo2:GND", "bb1:bn.7", "black", [ "h-86.4", "v-192", "h192", "v-28.8" ] ],
     [ "servo1:V+", "bb1:bp.5", "red", [ "h-9.6", "v-86.3", "h86.4" ] ],
     [ "servo2:V+", "bb1:bp.16", "red", [ "h-57.6", "v-57.5", "h268.8", "v-28.8" ] ],
-    [ "btn1:2.r", "uno:12", "blue", [ "h0" ] ],
     [ "bb1:tp.24", "bb1:bp.24", "red", [ "v0" ] ],
     [ "bb1:tn.25", "bb1:bn.25", "black", [ "v0" ] ],
     [ "bb1:tp.24", "joystick1:VCC", "red", [ "v0.3", "h136", "v57.6", "h48" ] ],
@@ -73,12 +79,6 @@
     [ "uno:4", "bb1:13t.e", "gold", [ "v-134.4", "h-5.7" ] ],
     [ "uno:13", "bb1:19b.j", "green", [ "v-38.4", "h-201.2" ] ],
     [ "led1:C", "bb1:bn.15", "black", [ "v0" ] ],
-    [ "btn1:1.l", "bb1:22b.f", "", [ "$bb" ] ],
-    [ "btn1:2.l", "bb1:22b.h", "", [ "$bb" ] ],
-    [ "btn1:1.r", "bb1:29b.f", "", [ "$bb" ] ],
-    [ "btn1:2.r", "bb1:29b.h", "", [ "$bb" ] ],
-    [ "led1:A", "bb1:19t.e", "", [ "$bb" ] ],
-    [ "led1:C", "bb1:18t.e", "", [ "$bb" ] ],
     [ "lcd1:VDD", "bb1:1t.a", "", [ "$bb" ] ],
     [ "lcd1:V0", "bb1:2t.a", "", [ "$bb" ] ],
     [ "lcd1:RS", "bb1:3t.a", "", [ "$bb" ] ],
@@ -96,7 +96,14 @@
     [ "lcd1:K", "bb1:15t.a", "", [ "$bb" ] ],
     [ "r1:1", "bb1:19t.e", "", [ "$bb" ] ],
     [ "r1:2", "bb1:19b.i", "", [ "$bb" ] ],
-    [ "btn1:2.l", "bb1:bn.18", "black", [ "h0" ] ]
+    [ "bb1:bn.22", "btn1:1.r", "black", [ "v0" ] ],
+    [ "btn1:1.l", "bb1:26t.d", "", [ "$bb" ] ],
+    [ "btn1:2.l", "bb1:24t.d", "", [ "$bb" ] ],
+    [ "btn1:1.r", "bb1:26b.i", "", [ "$bb" ] ],
+    [ "btn1:2.r", "bb1:24b.i", "", [ "$bb" ] ],
+    [ "uno:12", "btn1:2.r", "blue", [ "v-105.6", "h-162.7" ] ],
+    [ "led1:A", "bb1:19t.e", "", [ "$bb" ] ],
+    [ "led1:C", "bb1:18t.e", "", [ "$bb" ] ]
   ],
   "dependencies": {}
 }

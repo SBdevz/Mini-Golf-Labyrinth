@@ -45,6 +45,7 @@ void setup() {
 
   lcd.begin(16, 2);
   lcd.clear();
+
 }
 
 
@@ -59,14 +60,14 @@ void loop() {
   int yOffset = Deadzone(rawY);
 
   bool currentButtonState = digitalRead(12); 
-  if (PreviousButtonState == HIGH && currentButtonState == LOW) { 
+  if (PreviousButtonState == LOW && currentButtonState == HIGH) { 
     gameRunning *= -1;
     delay(50); 
   }
   PreviousButtonState = currentButtonState; 
 
   if (gameRunning == 1) {
-    digitalWrite(13, LOW);
+    digitalWrite(13, HIGH);
     servoX.write(angleX);
     servoY.write(angleY);
     if (currentTime - CountdownTime >= 1000) {
@@ -79,9 +80,9 @@ void loop() {
       distance = getDistance();
     }
 
-    if (distance <= 5) {
+    if ( distance > 0 && distance <= 5) {
       victory();
-    } else if (distance <= 10) {
+    } else if (distance > 0 && distance <= 10) {
       defeat();
     } 
 
@@ -103,19 +104,19 @@ void decreaseTime() {
     seconds = 59;
   }
   lcd.clear();
-  lcd.setCursor(4, 0);
-  lcd.print("Timer:");
-  lcd.setCursor(4, 1);
+  lcd.setCursor(3, 0);
+  lcd.print("Countdown:");
+  lcd.setCursor(6, 1);
   lcd.print(minutes);
-  lcd.setCursor(5, 1);
+  lcd.setCursor(7, 1);
   lcd.print(":");
   if (seconds > 9) {
-    lcd.setCursor(6, 1);
+    lcd.setCursor(8, 1);
     lcd.print(seconds);
   } else if (seconds < 10) {
-    lcd.setCursor(6, 1);
+    lcd.setCursor(8, 1);
     lcd.print("0");
-    lcd.setCursor(7, 1);
+    lcd.setCursor(9, 1);
     lcd.print(seconds);
   }
 }
@@ -133,18 +134,22 @@ float getDistance() {
 
 void victory() {
   gameRunning *= -1;
+  distance = 0;
   lcd.clear();
   lcd.setCursor(4, 0);
   lcd.print("Victory!");
   delay(5000);
   lcd.clear();
+  PreviousButtonState = digitalRead(12);
 }
 
 void defeat() {
   gameRunning *= -1;
+  distance = 0;
   lcd.clear();
   lcd.setCursor(4, 0);
   lcd.print("Defeat!");
   delay(5000);
   lcd.clear();
+  PreviousButtonState = digitalRead(12);
 }
